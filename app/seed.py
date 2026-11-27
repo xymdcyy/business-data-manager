@@ -11,7 +11,7 @@ import openpyxl
 from .db import get_conn, init_db
 
 # 底稿块标签 -> 渠道树来源（月度经营主文件）
-DEFAULT_SRC = r"E:\10 经营分析报告\7月报告\2026年7月KA经营分析报告底稿(1).xlsx"
+DEFAULT_SRC = r"/Users/yimingxu/Data/10 经营分析报告/7月报告/2026年7月KA经营分析报告底稿(1).xlsx"
 SRC_SHEET = "26年实际"
 
 # 源表块标签中的产品代号 -> 系统产品名
@@ -115,9 +115,9 @@ FIELDS = [
 
 
 # ---------------- 导入来源模板（宽表/明细） ----------------
-MAIN_FILE = r"E:\10 经营分析报告\{month}月报告\2026年{month}月KA经营分析报告底稿(1).xlsx"
+MAIN_FILE = r"/Users/yimingxu/Data/10 经营分析报告/{month}月报告/2026年{month}月KA经营分析报告底稿(1).xlsx"
 DETAIL_FILES = {
-    "智屏": r"E:\10 经营分析报告\7月报告\各品类指标表\1 智屏指标表\26年7月KA渠道智屏TCL数据库.xlsx",
+    "智屏": r"/Users/yimingxu/Data/10 经营分析报告/7月报告/各品类指标表/1 智屏指标表/26年7月KA渠道智屏TCL数据库.xlsx",
 }
 
 SOURCE_TEMPLATES = [
@@ -134,17 +134,17 @@ SOURCE_TEMPLATES = [
      json.dumps({"style": "wide", "year": 2025, "dtype": "实际"}, ensure_ascii=False),
      "主文件25年实际宽表（同比/同期基础）"),
     (5, "25实际同期(规划2)",
-     r"E:\10 经营分析报告\7月报告\2026年7月KA经营分析报告底稿（规划2）-副本.xlsx", "25实际",
+     r"/Users/yimingxu/Data/10 经营分析报告/7月报告/2026年7月KA经营分析报告底稿（规划2）-副本.xlsx", "25实际",
      json.dumps({"style": "wide", "year": 2025, "dtype": "实际", "month_mode": "label"},
                 ensure_ascii=False),
      "规划2 的 25实际 同期专用表（位置错位、标签为真，month_mode=label；8-12月真值）"),
     (6, "26实际(预测)",
-     r"E:\10 经营分析报告\7月报告\2026年7月KA经营分析报告底稿（规划2）-副本.xlsx", "26实际(预测)",
+     r"/Users/yimingxu/Data/10 经营分析报告/7月报告/2026年7月KA经营分析报告底稿（规划2）-副本.xlsx", "26实际(预测)",
      json.dumps({"style": "wide", "year": 2026, "dtype": "预测", "month_mode": "label"},
                 ensure_ascii=False),
      "规划2 的 26实际(预测) 预测宽表（位置错位、标签为真；7-12月预测值）"),
     (7, "26年预算(规划2)",
-     r"E:\10 经营分析报告\7月报告\2026年7月KA经营分析报告底稿（规划2）-副本.xlsx", "26年预算",
+     r"/Users/yimingxu/Data/10 经营分析报告/7月报告/2026年7月KA经营分析报告底稿（规划2）-副本.xlsx", "26年预算",
      json.dumps({"style": "wide", "year": 2026, "dtype": "BP", "month_mode": "label",
                  # 源表标签纠错：冰洗 223 列标签误写为 KA-BX-连锁（应为 KA-BX-连锁-连锁，
                  # 值与 210 列相同系复制粘贴），否则连锁-连锁的 BP 无法入库

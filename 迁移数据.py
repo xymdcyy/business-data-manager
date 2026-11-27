@@ -9,13 +9,13 @@ from app import importers, seed
 from app.db import get_conn, init_db
 
 FILES = {
-    1: r"E:\10 经营分析报告\7月报告\2026年7月KA经营分析报告底稿(1).xlsx",
-    2: r"E:\10 经营分析报告\7月报告\2026年7月KA经营分析报告底稿(1).xlsx",
-    3: r"E:\10 经营分析报告\7月报告\2026年7月KA经营分析报告底稿(1).xlsx",
-    4: r"E:\10 经营分析报告\7月报告\各品类指标表\1 智屏指标表\26年7月KA渠道智屏TCL数据库.xlsx",
-    5: r"E:\10 经营分析报告\7月报告\2026年7月KA经营分析报告底稿（规划2）-副本.xlsx",
-    6: r"E:\10 经营分析报告\7月报告\2026年7月KA经营分析报告底稿（规划2）-副本.xlsx",
-    7: r"E:\10 经营分析报告\7月报告\2026年7月KA经营分析报告底稿（规划2）-副本.xlsx",
+    1: r"/Users/yimingxu/Data/10 经营分析报告/7月报告/2026年7月KA经营分析报告底稿(1).xlsx",
+    2: r"/Users/yimingxu/Data/10 经营分析报告/7月报告/2026年7月KA经营分析报告底稿(1).xlsx",
+    3: r"/Users/yimingxu/Data/10 经营分析报告/7月报告/2026年7月KA经营分析报告底稿(1).xlsx",
+    4: r"/Users/yimingxu/Data/10 经营分析报告/7月报告/各品类指标表/1 智屏指标表/26年7月KA渠道智屏TCL数据库.xlsx",
+    5: r"/Users/yimingxu/Data/10 经营分析报告/7月报告/2026年7月KA经营分析报告底稿（规划2）-副本.xlsx",
+    6: r"/Users/yimingxu/Data/10 经营分析报告/7月报告/2026年7月KA经营分析报告底稿（规划2）-副本.xlsx",
+    7: r"/Users/yimingxu/Data/10 经营分析报告/7月报告/2026年7月KA经营分析报告底稿（规划2）-副本.xlsx",
 }
 
 confirm = "--yes" in sys.argv
