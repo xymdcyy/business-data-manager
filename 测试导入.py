@@ -79,7 +79,7 @@ chk("智屏 同比 = 报表 F6", calc.measure_value(conn, 2026, 7, [nid], 1, m_y
 # ---------- 5. 智屏明细源（长表）解析验证 ----------
 print("\n=== 5. 智屏实际明细（长表）解析 ===")
 tpl_d = conn.execute("SELECT * FROM source_templates WHERE name='智屏实际明细'").fetchone()
-DETAIL = DETAIL
+DETAIL = r"/Users/yimingxu/Data/10 经营分析报告/7月报告/各品类指标表/1 智屏指标表/26年7月KA渠道智屏TCL数据库.xlsx"
 pd = importers.parse_source(conn, tpl_d, DETAIL)
 print("  条数:", pd["summary"]["条数"], "| 产品分布:", pd["summary"]["产品分布"], "| 警告:", len(pd["warnings"]))
 for w in pd["warnings"][:6]:
