@@ -6,10 +6,11 @@
 3. 明细多值筛选 + 包含计算值
 """
 from app import main
+from app.data_paths import report_file
 from 测试helpers import chk, result, use_test_db
 
 conn = use_test_db()
-MAIN = r"/Users/yimingxu/Data/10 经营分析报告/7月报告/2026年7月KA经营分析报告底稿(1).xlsx"
+MAIN = report_file("7月报告", "2026年7月KA经营分析报告底稿(1).xlsx")
 
 # ---------- 1. 导入接口：键名契约（前端发 template_id/file_path） ----------
 tpl = conn.execute("SELECT id, name FROM source_templates WHERE enabled=1").fetchone()

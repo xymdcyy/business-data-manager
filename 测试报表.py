@@ -7,14 +7,15 @@
 import openpyxl
 
 from app import reports
+from app.data_paths import report_file
 from 测试helpers import chk, result, use_test_db
 
 conn = use_test_db()
 
 # 确保 26年预算 / 25实际同期(规划2) 已导入（达成率、8-12月同期需要）
 from app import importers
-MAIN = r"/Users/yimingxu/Data/10 经营分析报告/7月报告/2026年7月KA经营分析报告底稿(1).xlsx"
-PLAN2 = r"/Users/yimingxu/Data/10 经营分析报告/7月报告/2026年7月KA经营分析报告底稿（规划2）-副本.xlsx"
+MAIN = report_file("7月报告", "2026年7月KA经营分析报告底稿(1).xlsx")
+PLAN2 = report_file("7月报告", "2026年7月KA经营分析报告底稿（规划2）-副本.xlsx")
 if conn.execute("SELECT COUNT(*) FROM facts WHERE year=2026 AND dtype_id=2").fetchone()[0] == 0:
     tpl_bp = conn.execute("SELECT * FROM source_templates WHERE name='26年预算'").fetchone()
     p = importers.parse_source(conn, tpl_bp, MAIN)
@@ -41,7 +42,7 @@ col = {f"{c['field']}|{c['measure']}": i for i, c in enumerate(t["columns"])}
 def cells_of(name):
     return t["rows"][row_i[name]]["cells"]
 
-wbv = openpyxl.load_workbook(r"/Users/yimingxu/Data/10 经营分析报告/7月报告/2026年7月KA经营分析报告底稿(1).xlsx", data_only=True)
+wbv = openpyxl.load_workbook(MAIN, data_only=True)
 ws = wbv["26年7月报表"]
 
 # 原表: 行6=智屏, B=收入实际, D=收入达成率, E=同期, F=同比, G=销量实际, L=ASP实际, Q=毛利率实际, V=净利实际

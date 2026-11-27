@@ -6,10 +6,11 @@
 import openpyxl
 
 from app import reports
+from app.data_paths import report_file
 from 测试helpers import chk, result, use_test_db
 
 conn = use_test_db()
-PLAN2 = r"/Users/yimingxu/Data/10 经营分析报告/7月报告/2026年7月KA经营分析报告底稿（规划2）-副本.xlsx"
+PLAN2 = report_file("7月报告", "2026年7月KA经营分析报告底稿（规划2）-副本.xlsx")
 
 tpl = conn.execute("SELECT * FROM report_templates WHERE name='经营预测3'").fetchone()
 
