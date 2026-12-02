@@ -42,7 +42,7 @@ col = {f"{c['field']}|{c['measure']}": i for i, c in enumerate(t["columns"])}
 def cells_of(name):
     return t["rows"][row_i[name]]["cells"]
 
-wbv = openpyxl.load_workbook(r"/Users/yimingxu/Data/10 经营分析报告/7月报告/2026年7月KA经营分析报告底稿(1).xlsx", data_only=True)
+wbv = openpyxl.load_workbook(MAIN, data_only=True)
 ws = wbv["26年7月报表"]
 
 # 原表: 行6=智屏, B=收入实际, D=收入达成率, E=同期, F=同比, G=销量实际, L=ASP实际, Q=毛利率实际, V=净利实际

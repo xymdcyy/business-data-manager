@@ -6,6 +6,16 @@ TCL KA 经营数据分析的数据库化管理系统：替代手工维护 Excel 
 
 ## 启动
 
+macOS（当前主力环境）：
+
+```bash
+uv sync                       # 首次：安装依赖
+./启动系统.command            # 或双击启动；自动等端口就绪后开浏览器
+# 手动启动：uv run uvicorn app.main:app --port 8000
+```
+
+Windows：
+
 ```powershell
 # 确保 uv 在 PATH（新终端每次都要）
 $env:Path = "C:\Users\yiming7.xu\.local\bin;$env:Path"
@@ -15,6 +25,9 @@ uv sync
 uv run uvicorn app.main:app --port 8000
 # 浏览器打开 http://127.0.0.1:8000
 ```
+
+数据根：Windows 默认 `E:\10 经营分析报告`，macOS 默认 `~/Data/10 经营分析报告`，
+可用环境变量 `REPORT_DATA_ROOT` 覆盖（见 `app/data_paths.py`）。
 
 ## 数据流
 
